@@ -93,11 +93,14 @@ class AssetBrowserRootWidget(QDockWidget):
     def _handle_audio_player_play(self, path: str):
         if pygame.mixer.get_busy():
             pygame.mixer.stop()
-            self.sfx_browser.unset_currently_playing_icon()
-            self.music_browser.unset_currently_playing_icon()
+            # Checking pygame events NOW so that our event listener:
+            # - unset the icons
+            # - does not trigger that event after we already set the new one
+            self._check_pygame_events()
         # Using pygame.mixer.Sound and not pygame.mixer.music to avoid unwanted loops
         sound = pygame.mixer.Sound(path)
-        sound.play()
+        channel = sound.play()
+        channel.set_endevent(AUDIO_END_EVENT)
 
     def _handle_audio_player_stop(self):
         pygame.mixer.stop()

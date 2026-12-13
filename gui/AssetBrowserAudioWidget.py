@@ -256,32 +256,28 @@ class AssetBrowserAudioWidget(QWidget):
         self._play_button.setEnabled(len(self._audio_list_view.selectedIndexes()) > 0)
 
     def _handle_play_pressed(self):
-        if self._pywright_dir == "":
-            return
-        if self._game_info is None:
+        if self._pywright_dir == "" or self._game_info is None:
             return
 
         folder_text = self._audio_folders_combo_box.currentText()
-
         folder_path = self._get_selected_audio_folder_path()
-
-        # Revert the previous item back to its original icon
-        if self._currently_playing_index is not None:
-            self._audio_list_model.item(self._currently_playing_index.row()).setIcon(QIcon(self._get_audio_icon_name()))
 
         selected_index = self._audio_list_view.selectedIndexes()[0].row()
         selected_music = self._audio_list_model.item(selected_index).text()
 
         file_path = self._get_audio_file_path(folder_path, selected_music)
         if file_path is None:
+            # Just to be sure, stop any audio. This will also reset icons
+            self.audio_stop_requested.emit()
             return
 
+        # This will stop previous sound and therefore reset icons as well, then play sound
+        self.audio_play_requested.emit(str(file_path))
+
+        # Set the play icon only after that previous line
         self._currently_playing_index = self._audio_list_view.selectedIndexes()[0]
         self._currently_playing_folder = folder_text
-        self._audio_list_model.item(selected_index).setIcon(QIcon(self._get_playing_icon_name()))
-
-        # Construct a path for the Music
-        self.audio_play_requested.emit(str(file_path))
+        self.set_currently_playing_icon()
 
     def _get_audio_file_path(self, folder_path: Path, audio: str) -> Path|None:
         for extension in ACCEPTED_TYPES:
@@ -309,7 +305,6 @@ class AssetBrowserAudioWidget(QWidget):
 
     def _handle_stop_pressed(self):
         self.audio_stop_requested.emit()
-        self.unset_currently_playing_icon()
 
     def set_currently_playing_icon(self):
         if self._currently_playing_index is not None:
@@ -318,7 +313,7 @@ class AssetBrowserAudioWidget(QWidget):
             )
 
     def unset_currently_playing_icon(self):
-        # Revert back to the original icon
+        """Revert back to the original icon"""
         if self._currently_playing_index is not None:
             self._audio_list_model.item(self._currently_playing_index.row()).setIcon(QIcon(self._get_audio_icon_name()))
             self._currently_playing_index = None
