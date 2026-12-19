@@ -20,6 +20,7 @@
 * Error Dialog now closes all open IDE windows upon clicking "Quit PyWright IDE"
 * Find/Replace Dialog is no longer resizable.
 * Added Undo and Redo buttons to the toolbar.
+* Added WAV files to the Audio Asset Browsers (both for SFX and Musics).
 * Fixed the crash when trying to pick an icon from the Create New Game dialog.
 * Fixed a crash that'd occur when trying to open Find/Replace Dialog when the current tab was an Image Viewer tab.
 
