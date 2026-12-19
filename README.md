@@ -32,21 +32,21 @@ Once the command finishes its job, the compiled program can be found in `/dist/p
 
 ## Screenshots
 
-![](https://imgur.com/pJiss5P.png)
+![](https://i.imgur.com/b9YA2Vz.png)
 
-![](https://imgur.com/uAPfJ8i.png)
+![](https://i.imgur.com/EXoXzJq.png)
 
-![](https://imgur.com/RJtba9F.png)
+![](https://i.imgur.com/GIjPU1O.png)
 
-![](https://imgur.com/RANxjs4.png)
+![](https://i.imgur.com/o1dXQmK.png)
 
-![](https://imgur.com/kLO6D9Y.png)
+![](https://i.imgur.com/exPfoIs.png)
 
-![](https://imgur.com/spP62RJ.png)
+![](https://i.imgur.com/kfmw0bE.png)
 
-![](https://imgur.com/bzLkC8X.png)
+![](https://i.imgur.com/CQpdgAM.png)
 
-![](https://imgur.com/Gra9grD.png)
+![](https://i.imgur.com/N87sHJ5.png)
 
 ## License
 
