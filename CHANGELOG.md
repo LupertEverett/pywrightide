@@ -1,6 +1,6 @@
 # PyWright IDE Changelog
 
-## Unreleased
+## Version 1.6 - 19.12.2026
 
 * Tabs that have duplicate names now will also show the folder the opened file is in. (by in1tiate)
 * Switched to PyGame Community Edition as it is more actively developed. (by in1tiate)
